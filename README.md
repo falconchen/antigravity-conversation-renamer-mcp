@@ -33,7 +33,7 @@
    - `scripts/setup.mjs` 会自动完成：
      - 校验 Node 版本 >= 22.5.0；
      - 编译 TypeScript 并运行全部单元测试与沙盒 Stdio MCP 端到端测试；
-     - 自动使用当前 `node` 绝对路径（`process.execPath`）增量合并写入 `~/.gemini/config/mcp_config.json` 中的 `mcpServers["conversation-renamer"]`，**保留用户所有原有 MCP 配置**；
+     - 自动解析当前 `node` 的稳定绝对路径（在 macOS/Linux 上优先保留如 `/opt/homebrew/bin/node` 等稳定软链路径，避免 Homebrew 升级后失效；未匹配时回退到 `process.execPath`）并增量合并写入 `~/.gemini/config/mcp_config.json` 中的 `mcpServers["conversation-renamer"]`，**保留用户所有原有 MCP 配置**；
      - 部署混合模式自动触发规则到 `~/.gemini/config/rules/conversation-auto-rename.md`（若用户要求关闭自动触发则加 `-- --no-rule`）；
      - 部署 `/rename` 斜杠命令 Skill 到 `~/.gemini/config/skills/rename/SKILL.md`（若不需要则加 `-- --no-skill`）。
 
